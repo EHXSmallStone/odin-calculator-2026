@@ -41,4 +41,14 @@ body {
     flex: 2 0 calc((100% / 3) * 2);
     padding: 1rem;
     box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+}
+
+.key {
+    box-sizing: border-box;
+    width: calc((100% / 4) - 5px);
+    height: calc((100% / 5) - 5px);
 }
