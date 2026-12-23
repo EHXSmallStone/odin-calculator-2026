@@ -14,9 +14,9 @@ function divide(a, b) {
     return a / b;
 };
 
-let operandOne;
-let operator;
-let operandTwo;
+let operandOne = '';
+let operator = '';
+let operandTwo = '';
 
 function operate(operandOne, operator, operandTwo) {
     if (operator === '+') return add(operandOne, operandTwo);
@@ -28,7 +28,49 @@ function operate(operandOne, operator, operandTwo) {
 const keys = document.querySelectorAll('.key');
 
 keys.forEach(key => key.addEventListener('mousedown', event => {
-    display.textContent += event.target.textContent;
+    if (operator === '' &&
+        event.target.classList[1] === 'number') {
+            operandOne += event.target.textContent;
+            display.textContent = operandOne;
+    };
+
+    if (operandOne !== '' && operandTwo === '' &&
+        event.target.classList[1] === 'operator' &&
+        event.target.textContent !== '=') {
+            operator = event.target.textContent;
+            display.textContent = operandOne + operator;
+    };
+
+    if (operandOne &&
+        operator &&
+        event.target.classList[1] === 'number') {
+            operandTwo += event.target.textContent;
+            display.textContent = operandOne + operator + operandTwo;
+    };
+
+    if (operandOne &&
+        operator &&
+        operandTwo &&
+        event.target.textContent === '=') {
+            let result = operate(+operandOne, operator, +operandTwo);
+            operandOne = result;
+            operator = '';
+            operandTwo = '';
+            display.textContent = result;
+    };
+
+
+    if (operandOne &&
+        operator &&
+        operandTwo &&
+        event.target.classList[1] === 'operator') {
+            let result = operate(+operandOne, operator, +operandTwo);
+            operandOne = result;
+            operator = event.target.textContent;
+            operandTwo = '';
+            display.textContent = operandOne + operator;
+        };
+
     event.target.style.border = 'none';
     event.target.style.boxShadow = 'none';
 
