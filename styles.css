@@ -1,0 +1,44 @@
+body {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    font-family: Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#calculator,
+#calculator * {
+    border: 1px solid black;
+}
+
+#calculator {
+    width: 400px;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+#display-container {
+    flex: 1 0 calc((100% / 3) * 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+#display {
+    text-align: end;
+    height: 4rem;
+    font-size: 4rem;
+    padding: 1rem;
+    box-sizing: content-box;
+}
+
+#keys-container {
+    flex: 2 0 calc((100% / 3) * 2);
+    padding: 1rem;
+    box-sizing: border-box;
+}
