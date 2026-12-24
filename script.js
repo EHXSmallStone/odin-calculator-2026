@@ -40,7 +40,7 @@ function calculator(e) {
 
     if (operandOne && !operandTwo && key.classList.contains('operator')) {
         operator = key.dataset.value;
-        display.textContent = operandOne + operator;
+        display.textContent = checkLength(operandOne) + operator;
     }
 
     if (operandOne && operator && key.classList.contains('number')) {
@@ -53,7 +53,7 @@ function calculator(e) {
         operandOne = result;
         operator = '';
         operandTwo = '';
-        display.textContent = operandOne;
+        display.textContent = checkLength(operandOne);
     }
 
     if (operandOne && operator && operandTwo && key.classList.contains('operator')) {
@@ -61,6 +61,17 @@ function calculator(e) {
         operandOne = result;
         operator = key.dataset.value;
         operandTwo = '';
-        display.textContent = operandOne + operator;
+        display.textContent = checkLength(operandOne) + operator;
     }
 };
+
+function checkLength(number) {
+    number = number.toString();
+    let max;
+    operator ? max = 9 : max = 10;
+    if (number.length > max) {
+        return number.slice(0, max);
+    } else {
+        return number;
+    }
+}
