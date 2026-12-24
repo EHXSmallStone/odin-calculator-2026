@@ -28,16 +28,15 @@ function operate(operandOne, operator, operandTwo) {
 const keys = document.querySelectorAll('.key');
 const display = document.querySelector('#display');
 
+/*
+keys.forEach(key => key.addEventListener('click', e => {
 
-keys.forEach(key => key.addEventListener('mousedown', e => {
-    e.target.classList = "key pressed";
 }));
-
-keys.forEach(key => key.addEventListener('mouseup', e => {
-    e.target.classList = "key";
-}));
+*/
 
 /*
+keys[0].classList.contains('key')
+
 keys.forEach(key => key.addEventListener('click', e => {
     if (operator === '' &&
         e.target.classList[1] === 'number') {
