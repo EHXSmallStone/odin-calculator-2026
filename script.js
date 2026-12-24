@@ -55,10 +55,10 @@ function calculator(e) {
 
     if (operandOne && operator && operandTwo && key.id === 'equal') {
         let result = operate(+operandOne, operator, +operandTwo);
-        operandOne = result;
+        operandOne = '';
         operator = '';
         operandTwo = '';
-        display.textContent = checkLength(operandOne);
+        display.textContent = checkLength(result);
     }
 
     if (operandOne && operator && operandTwo && key.classList.contains('operator')) {
