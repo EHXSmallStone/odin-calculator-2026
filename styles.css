@@ -80,3 +80,15 @@ body {
 #addition {
     height: calc((100% / 5) * 2 - 8px);
 }
+
+#allclear {
+    color: white;
+    background-color: hsl(0, 67%, 52%);
+    border: 1px solid hsl(0, 67%, 42%);
+}
+
+#allclear:active {
+    background-color: hsl(0, 67%, 42%);
+    border: none;
+    box-shadow: none;
+}

@@ -33,6 +33,11 @@ keys.forEach(key => key.addEventListener('click', calculator));
 function calculator(e) {
     let key = e.target;
 
+    if (key.id === 'allclear') {
+        allClear();
+        return;
+    }
+
     if (!operator && key.classList.contains('number')) {
         operandOne += key.dataset.value;
         display.textContent = operandOne;
@@ -74,4 +79,11 @@ function checkLength(number) {
     } else {
         return number;
     }
+}
+
+function allClear() {
+    operandOne = '';
+    operator = '';
+    operandTwo = '';
+    display.textContent = '';
 }
