@@ -43,50 +43,46 @@ function calculator(e) {
         resultIsDisplayed = false;
         display.textContent = '';
         return;
-    }
+    };
 
     if (type === 'operator' && !operandOne) {
-        console.log('1- operator asignado sin operandOne');
         operandOne = '0';
         operator = value;
         display.textContent = operandOne + operator;
         return;
-    }
+    };
 
     if (type === 'number' && !operator && !resultIsDisplayed) {
-        console.log('2- operandOne asignado');
         operandOne += value;
         display.textContent = operandOne;
         return;
-    }
+    };
 
     if (type === 'operator' && operandOne && !operandTwo) {
-        console.log('3- operador asignado');
         if (resultIsDisplayed) resultIsDisplayed = false;
         operator = value;
         display.textContent = operandOne + operator;
         return;
-    }
+    };
 
     if (type === 'number' && operandOne && operator) {
-        console.log('4- operandTwo asignado');
         operandTwo += value;
         display.textContent = operandOne + operator + operandTwo;
         return;
-    }
+    };
 
     if (type === 'operator' && operandOne && operator && operandTwo) {
-        console.log('5- operate() despues de usar un operator');
+        if (!+operandTwo) return lockCalculator();
         let result = operate(+operandOne, operator, +operandTwo);
         operandOne = result.toString();
         operator = value;
         operandTwo = '';
         display.textContent = checkLength(operandOne) + operator;
         return;
-    }
+    };
 
     if (type === 'equal' && operandOne && operator && operandTwo) {
-        console.log('6- operate() despues de usar =');
+        if (!+operandTwo) return lockCalculator();
         let result = operate(+operandOne, operator, +operandTwo);
         operandOne = result.toString();
         operator = '';
@@ -94,15 +90,14 @@ function calculator(e) {
         resultIsDisplayed = true;
         display.textContent = checkLength(operandOne);
         return;
-    }
+    };
 
     if (type === 'number' && operandOne && resultIsDisplayed) {
-        console.log('7- se borra el resultado de la operacion');
         resultIsDisplayed = false;
         operandOne = value;
         display.textContent = operandOne;
         return;
-    }
+    };
 };
 
 function checkLength(number) {
@@ -114,3 +109,16 @@ function checkLength(number) {
         return number;
     }
 }
+
+function lockCalculator() {
+    operandTwo = '';
+    display.style['font-size'] = '1.5rem';
+    display.style['justify-content'] = 'center';
+    display.textContent = "Hey, don't jerk me around, fella";
+    keys.forEach(key => key.removeEventListener('click', calculator));
+    setTimeout(() => {
+        display.removeAttribute('style');
+        display.textContent = operandOne + operator;
+        keys.forEach(key => key.addEventListener('click', calculator));
+    }, 2000);
+};
