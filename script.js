@@ -38,6 +38,7 @@ function calculator(e) {
 
     if (type === 'allclear') return allClear();
     if (type === 'del') return deleteEntries();
+    if (type === 'change-sign') return changeSign();
 
     if (type === 'operator' && !operandOne) {
         operandOne = '0';
@@ -104,7 +105,7 @@ function checkLength(number) {
     } else {
         return number;
     }
-}
+};
 
 function lockCalculator() {
     operandTwo = '';
@@ -142,6 +143,39 @@ function deleteEntries() {
 
     if (operandTwo && operator && operandOne) {
         operandTwo = operandTwo.slice(0, -1);
+        display.textContent = operandOne + operator + operandTwo;
+        return;
+    };
+};
+
+function changeSign() {
+    if (resultIsDisplayed) {
+        resultIsDisplayed = false;
+        operandOne = '-';
+        display.textContent = operandOne;
+        return;
+    };
+
+    if (!operandTwo && !operator && !operandOne.includes('-')) {
+        operandOne = '-' + operandOne;
+        display.textContent = operandOne;
+        return;
+    };
+
+    if (!operandTwo && !operator && operandOne.includes('-')) {
+        operandOne = operandOne.slice(1);
+        display.textContent = operandOne;
+        return;
+    };
+
+    if (operator && !operandTwo.includes('-')) {
+        operandTwo = '-' + operandTwo;
+        display.textContent = operandOne + operator + operandTwo;
+        return;
+    };
+
+    if (operator && operandTwo.includes('-')) {
+        operandTwo = operandTwo.slice(1);
         display.textContent = operandOne + operator + operandTwo;
         return;
     };
