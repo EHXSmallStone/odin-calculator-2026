@@ -48,24 +48,43 @@ function calculator(e) {
     };
 
     if (type === 'number' && !operator && !resultIsDisplayed) {
-        if (value === '.' && operandOne.includes('.')) return;
-        operandOne += value;
-        display.textContent = operandOne;
-        return;
+        if (value === '.') {
+            if (operandOne.includes('.')) {
+                return;
+            } else if (!operandOne) {
+                operandOne = '0.';
+                display.textContent = operandOne;
+                return;
+            };
+        } else {
+            operandOne += value;
+            display.textContent = operandOne;
+            return;
+        };
     };
 
     if (type === 'operator' && operandOne && !operandTwo) {
         if (resultIsDisplayed) resultIsDisplayed = false;
+        if (operandOne.at(-1) === '.') operandOne = operandOne.slice(0, -1);
         operator = value;
         display.textContent = operandOne + operator;
         return;
     };
 
     if (type === 'number' && operandOne && operator) {
-        if (value === '.' && operandTwo.includes('.')) return;
-        operandTwo += value;
-        display.textContent = operandOne + operator + operandTwo;
-        return;
+        if (value === '.') {
+            if (operandTwo.includes('.')) {
+                return;
+            } else if (!operandTwo) {
+                operandTwo = '0.';
+                display.textContent = operandOne + operator + operandTwo;
+                return;
+            };
+        } else {
+            operandTwo += value;
+            display.textContent = operandOne + operator + operandTwo;
+            return;
+        };
     };
 
     if (type === 'operator' && operandOne && operator && operandTwo) {
@@ -91,9 +110,15 @@ function calculator(e) {
 
     if (type === 'number' && operandOne && resultIsDisplayed) {
         resultIsDisplayed = false;
-        operandOne = value;
-        display.textContent = operandOne;
-        return;
+        if (value === '.') {
+            operandOne = '0.';
+            display.textContent = operandOne;
+            return;
+        } else {
+            operandOne = value;
+            display.textContent = operandOne;
+            return;
+        };
     };
 };
 
