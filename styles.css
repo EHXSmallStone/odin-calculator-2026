@@ -35,6 +35,7 @@ body {
     padding: 1rem;
     font-size: 4rem;
     overflow: clip;
+    white-space: nowrap;
     display: flex;
     justify-content: flex-end;
     align-items: center;

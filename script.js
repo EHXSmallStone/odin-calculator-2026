@@ -20,10 +20,10 @@ let operandTwo = '';
 let resultIsDisplayed = false;
 
 function operate(operandOne, operator, operandTwo) {
-    if (operator === '+') return add(operandOne, operandTwo);
-    if (operator === '−') return subtract(operandOne, operandTwo);
-    if (operator === '×') return multiply(operandOne, operandTwo);
-    if (operator === '÷') return divide(operandOne, operandTwo);
+    if (operator === ' + ') return add(operandOne, operandTwo);
+    if (operator === ' − ') return subtract(operandOne, operandTwo);
+    if (operator === ' × ') return multiply(operandOne, operandTwo);
+    if (operator === ' ÷ ') return divide(operandOne, operandTwo);
 };
 
 const keys = document.querySelectorAll('.key');
@@ -91,7 +91,7 @@ function calculator(e) {
 
     if (type === 'operator' && operandOne && operator && operandTwo) {
         const allZeros = operandTwo.split('').filter(item => item === '0' || item === '.').length === operandTwo.length;
-        if (allZeros && operator === '÷') return lockCalculator();
+        if (allZeros && operator === ' ÷ ') return lockCalculator();
         let result = operate(+operandOne, operator, +operandTwo);
         operandOne = result.toString();
         operator = value;
@@ -102,7 +102,7 @@ function calculator(e) {
 
     if (type === 'equal' && operandOne && operator && operandTwo) {
         const allZeros = operandTwo.split('').filter(item => item === '0' || item === '.').length === operandTwo.length;
-        if (allZeros && operator === '÷') return lockCalculator();
+        if (allZeros && operator === ' ÷ ') return lockCalculator();
         let result = operate(+operandOne, operator, +operandTwo);
         operandOne = result.toString();
         operator = '';
@@ -128,7 +128,7 @@ function calculator(e) {
 
 function checkLength(number) {
     let max;
-    operator ? max = 9 : max = 10;
+    operator ? max = 8 : max = 9;
     if (number.length > max) {
         return number.slice(0, max);
     } else {
