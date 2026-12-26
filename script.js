@@ -47,6 +47,7 @@ function calculator(e) {
     };
 
     if (type === 'number' && !operator && !resultIsDisplayed) {
+        if (value === '.' && operandOne.includes('.')) return;
         operandOne += value;
         display.textContent = operandOne;
         return;
@@ -60,6 +61,7 @@ function calculator(e) {
     };
 
     if (type === 'number' && operandOne && operator) {
+        if (value === '.' && operandTwo.includes('.')) return;
         operandTwo += value;
         display.textContent = operandOne + operator + operandTwo;
         return;
