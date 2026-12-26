@@ -180,3 +180,48 @@ function changeSign() {
         return;
     };
 };
+
+const body = document.querySelector('body');
+body.addEventListener('keydown', keyboardCalculator);
+body.addEventListener('keyup', unpressedEffect);
+
+function keyboardCalculator(e) {
+    if (e.key === 'Backspace') {
+        if (e.ctrlKey && e.shiftKey) {
+            const key = document.querySelector(`.key[data-type="allclear"]`);
+            key.classList.add('pressed-clear-key');
+            key.click();
+            return;
+        } else {
+            const key = document.querySelector(`.key[data-type="del"]`);
+            key.classList.add('pressed-clear-key');
+            key.click();
+            return;
+        };
+    } else {
+        const key = document.querySelector(`.key[data-key="${e.key}"]`);
+        if (key) {
+            key.classList.add('pressed-key');
+            key.click();
+            return;
+        };
+    };
+};
+
+function unpressedEffect(e) {
+    if (e.key === 'Backspace') {
+        if (e.ctrlKey && e.shiftKey) {
+            const key = document.querySelector(`.key[data-type="allclear"]`);
+            key.classList.remove('pressed-clear-key');
+            return;
+        } else {
+            const key = document.querySelector(`.key[data-type="del"]`);
+            key.classList.remove('pressed-clear-key');
+            return;
+        };
+    } else {
+        const key = document.querySelector(`.key[data-key="${e.key}"]`);
+        if (key) key.classList.remove('pressed-key');
+        return;
+    };
+};

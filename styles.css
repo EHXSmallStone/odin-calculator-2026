@@ -90,3 +90,14 @@ body {
     background-color: hsl(0, 67%, 46%);
     border: none;
 }
+
+/* Keyboard events */
+.pressed-key {
+    background-color: hsl(0, 0%, 88%);
+    border: none;
+}
+
+.pressed-clear-key {
+    background-color: hsl(0, 67%, 46%);
+    border: none;
+}
