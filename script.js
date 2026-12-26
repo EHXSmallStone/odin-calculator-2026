@@ -53,7 +53,12 @@ function calculator(e) {
             display.textContent = operandOne;
             return;
         };
-        if (value === '.' && operandOne.includes('.')) return;
+        if (value === '.' && operandOne.includes('.') && operandOne.at(-1) === '.') {
+            operandOne = operandOne.slice(0, -1);
+            display.textContent = operandOne;
+            return;
+        };
+        if (value === '.' && operandOne.includes('.') && operandOne.at(-1) !== '.') return;
         operandOne += value;
         display.textContent = operandOne;
         return;
@@ -73,7 +78,12 @@ function calculator(e) {
             display.textContent = operandOne + operator + operandTwo;
             return;
         };
-        if (value === '.' && operandTwo.includes('.')) return;
+        if (value === '.' && operandTwo.includes('.') && operandTwo.at(-1) === '.') {
+            operandTwo = operandTwo.slice(0, -1);
+            display.textContent = operandOne + operator + operandTwo;
+            return;
+        };
+        if (value === '.' && operandTwo.includes('.') && operandTwo.at(-1) !== '.') return;
         operandTwo += value;
         display.textContent = operandOne + operator + operandTwo;
         return;
