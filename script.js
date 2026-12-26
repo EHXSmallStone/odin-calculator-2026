@@ -90,7 +90,8 @@ function calculator(e) {
     };
 
     if (type === 'operator' && operandOne && operator && operandTwo) {
-        if (!+operandTwo) return lockCalculator();
+        const allZeros = operandTwo.split('').filter(item => item === '0' || item === '.').length === operandTwo.length;
+        if (allZeros && operator === '÷') return lockCalculator();
         let result = operate(+operandOne, operator, +operandTwo);
         operandOne = result.toString();
         operator = value;
@@ -100,7 +101,8 @@ function calculator(e) {
     };
 
     if (type === 'equal' && operandOne && operator && operandTwo) {
-        if (!+operandTwo) return lockCalculator();
+        const allZeros = operandTwo.split('').filter(item => item === '0' || item === '.').length === operandTwo.length;
+        if (allZeros && operator === '÷') return lockCalculator();
         let result = operate(+operandOne, operator, +operandTwo);
         operandOne = result.toString();
         operator = '';
