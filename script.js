@@ -36,14 +36,8 @@ function calculator(e) {
     const type = key.dataset.type;
     const value = key.dataset.value;
 
-    if (type === 'allclear') {
-        operandOne = '';
-        operator = '';
-        operandTwo = '';
-        resultIsDisplayed = false;
-        display.textContent = '';
-        return;
-    };
+    if (type === 'allclear') return allClear();
+    if (type === 'del') return deleteEntries();
 
     if (type === 'operator' && !operandOne) {
         operandOne = '0';
@@ -121,4 +115,32 @@ function lockCalculator() {
         display.textContent = operandOne + operator;
         keys.forEach(key => key.addEventListener('click', calculator));
     }, 2000);
+};
+
+function allClear() {
+    operandOne = '';
+    operator = '';
+    operandTwo = '';
+    resultIsDisplayed = false;
+    display.textContent = '';
+};
+
+function deleteEntries() {
+    if (!operandTwo && !operator && operandOne) {
+        operandOne = operandOne.slice(0, -1);
+        display.textContent = operandOne;
+        return;
+    };
+        
+    if (!operandTwo && operator && operandOne) {
+        operator = '';
+        display.textContent = operandOne;
+        return;
+    };
+
+    if (operandTwo && operator && operandOne) {
+        operandTwo = operandTwo.slice(0, -1);
+        display.textContent = operandOne + operator + operandTwo;
+        return;
+    };
 };
