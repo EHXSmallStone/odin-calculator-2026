@@ -3,9 +3,41 @@ body {
     height: 100vh;
     margin: 0;
     font-family: "Inter Tight", sans-serif;
+    background-color: #e5e5c1;
+    display: flex;
+    flex-direction: column;
+}
+
+#calculator-container {
+    flex: 1 0 auto;
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+#footer {
+    flex: 0 0 auto;
+    background-color:mediumaquamarine;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 18px;
+}
+
+#footer a {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#footer a:hover {
+    text-decoration: underline;
+}
+
+#footer a:active {
+    color: white;
 }
 
 #calculator {
@@ -42,6 +74,7 @@ body {
     border-radius: 8px;
     background-color: hsl(103, 18%, 61%);
     border: 4px solid hsl(209 20% 15%);
+    box-shadow: inset 0px 0px 0px 4px hsl(103 18% 50% / 1);
 }
 
 #keys-container {
